@@ -3,6 +3,7 @@ import { CurrentYear } from '@/components/current-year'
 import { Education } from '@/components/education'
 import { Experience } from '@/components/experience'
 import { Hero } from '@/components/hero'
+import { ScrollReveal } from '@/components/scroll-reveal'
 import { SiteHeader } from '@/components/site-header'
 import { SkillsImpact } from '@/components/skills-impact'
 
@@ -17,6 +18,7 @@ export default function Page() {
         <Education />
         <Contact />
       </main>
+      <ScrollReveal />
       <footer className="mx-auto flex max-w-6xl justify-between px-6 py-6 text-xs uppercase tracking-widest text-muted-foreground md:px-10">
         <span>
           © <CurrentYear /> Reda Boujlil
