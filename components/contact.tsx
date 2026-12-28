@@ -73,7 +73,7 @@ export function Contact() {
 
         <a
           href={`mailto:${contact.email}`}
-          data-reveal
+          data-reveal="right"
           style={revealDelay(200)}
           className="group flex aspect-[4/3] flex-col justify-between border border-primary p-6 text-sm uppercase leading-loose tracking-[0.25em] transition-colors duration-500 hover:bg-primary hover:text-primary-foreground"
         >

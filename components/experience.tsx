@@ -20,8 +20,8 @@ export function Experience() {
           {experiences.map((item, i) => (
             <li
               key={item.org}
-              data-reveal
-              style={revealDelay((i % 3) * 120)}
+              data-reveal={i % 2 ? 'right' : ''}
+              style={revealDelay((i % 3) * 140)}
               className="group flex flex-col gap-3"
             >
               <div className="flex items-baseline gap-3 border-b border-border pb-3">

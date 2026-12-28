@@ -3,6 +3,7 @@ import { CurrentYear } from '@/components/current-year'
 import { Education } from '@/components/education'
 import { Experience } from '@/components/experience'
 import { Hero } from '@/components/hero'
+import { ScrollMarquee } from '@/components/scroll-marquee'
 import { ScrollReveal } from '@/components/scroll-reveal'
 import { SiteHeader } from '@/components/site-header'
 import { SkillsImpact } from '@/components/skills-impact'
@@ -13,9 +14,11 @@ export default function Page() {
       <SiteHeader />
       <main>
         <Hero />
+        <ScrollMarquee />
         <Experience />
         <SkillsImpact />
         <Education />
+        <ScrollMarquee reverse words={['Prepare', 'Analyse', 'Develop', 'Win', 'Rabat', 'Morocco']} />
         <Contact />
       </main>
       <ScrollReveal />

@@ -167,27 +167,60 @@
 /* Scroll reveal: hidden only once JS confirms it can reveal them again. */
 .js [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
+  filter: blur(8px);
+  transform: translate3d(0, 64px, 0) scale(0.96);
   transition:
-    opacity 0.9s var(--ease-fluid),
-    transform 0.9s var(--ease-fluid);
+    opacity 1s var(--ease-fluid),
+    filter 1s var(--ease-fluid),
+    transform 1.1s var(--ease-fluid);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
+  will-change: opacity, transform, filter;
 }
 
 .js [data-reveal='left'] {
-  transform: translate3d(-28px, 0, 0);
+  transform: translate3d(-72px, 0, 0);
+}
+
+.js [data-reveal='right'] {
+  transform: translate3d(72px, 0, 0);
+}
+
+.js [data-reveal='scale'] {
+  transform: scale(0.85) rotate(-2deg);
 }
 
 .js [data-reveal='line'] {
   opacity: 1;
+  filter: none;
   transform: scaleX(0);
   transform-origin: left;
 }
 
 .js [data-reveal].is-visible {
   opacity: 1;
+  filter: none;
   transform: none;
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 3px;
+  background: var(--primary);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--foreground);
+}
+
+[data-parallax],
+[data-marquee] {
+  will-change: translate;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -206,7 +239,11 @@
   }
   .js [data-reveal] {
     opacity: 1;
+    filter: none;
     transform: none;
     transition: none;
+  }
+  .scroll-progress {
+    display: none;
   }
 }

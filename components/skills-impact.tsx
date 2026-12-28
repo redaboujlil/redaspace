@@ -61,7 +61,7 @@ export function SkillsImpact() {
             {stats.map((s, i) => (
               <div
                 key={s.label}
-                data-reveal
+                data-reveal="scale"
                 style={revealDelay(i * 120)}
                 className="flex flex-col gap-2 px-3 first:pl-0"
               >
@@ -85,7 +85,7 @@ export function SkillsImpact() {
               </li>
             ))}
           </ul>
-          <figure data-reveal className="flex gap-4 border border-border p-6">
+          <figure data-reveal="scale" className="flex gap-4 border border-border p-6">
             <Quote className="size-7 shrink-0 fill-primary text-primary" aria-hidden="true" />
             <div className="flex flex-col gap-3">
               <blockquote className="text-pretty text-sm leading-relaxed">
