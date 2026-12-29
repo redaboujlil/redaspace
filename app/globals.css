@@ -60,7 +60,8 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+  @apply bg-background text-foreground font-sans;
+  overflow-x: clip;
   }
 }
 
