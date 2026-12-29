@@ -1,6 +1,7 @@
 import type { SVGProps } from 'react'
 import { ArrowRight, AtSign, Mail, MapPin, Phone } from 'lucide-react'
 import { contact } from '@/lib/cv'
+import { revealDelay } from '@/lib/reveal'
 
 function LinkedinIcon(props: SVGProps<SVGSVGElement>) {
   return (
@@ -32,7 +33,7 @@ export function Contact() {
   return (
     <section id="contact" className="bg-card">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[220px_1fr_240px] md:items-center md:px-10 md:py-20">
-        <div className="flex flex-col gap-4 md:border-r md:border-border md:pr-8">
+        <div data-reveal="left" className="flex flex-col gap-4 md:border-r md:border-border md:pr-8">
           <h2 className="text-lg font-semibold uppercase leading-snug tracking-[0.25em]">
             {"Let's"}
             <br />
@@ -45,9 +46,13 @@ export function Contact() {
         </div>
 
         <ul className="grid gap-6 sm:grid-cols-2">
-          {items.map(({ icon: Icon, label, value, href }) => (
-            <li key={label} className="flex items-start gap-4">
-              <Icon className="mt-0.5 size-5 shrink-0 text-primary" strokeWidth={1.5} aria-hidden="true" />
+          {items.map(({ icon: Icon, label, value, href }, i) => (
+            <li key={label} data-reveal style={revealDelay(i * 80)} className="group flex items-start gap-4">
+              <Icon
+                className="mt-0.5 size-5 shrink-0 text-primary transition-transform duration-300 ease-out group-hover:-rotate-6 group-hover:scale-110"
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
               <div className="flex min-w-0 flex-col gap-0.5">
                 <span className="text-[11px] font-semibold uppercase tracking-widest">{label}</span>
                 {href ? (
@@ -68,7 +73,9 @@ export function Contact() {
 
         <a
           href={`mailto:${contact.email}`}
-          className="group flex aspect-[4/3] flex-col justify-between border border-primary p-6 text-sm uppercase leading-loose tracking-[0.25em] transition-colors hover:bg-primary hover:text-primary-foreground"
+          data-reveal="right"
+          style={revealDelay(200)}
+          className="group flex aspect-[4/3] flex-col justify-between border border-primary p-6 text-sm uppercase leading-loose tracking-[0.25em] transition-colors duration-500 hover:bg-primary hover:text-primary-foreground"
         >
           <span>
             {"Let's build"}
@@ -78,7 +85,7 @@ export function Contact() {
             game plan
           </span>
           <ArrowRight
-            className="size-5 self-end text-primary transition-transform group-hover:translate-x-1 group-hover:text-primary-foreground"
+            className="size-5 self-end text-primary transition-transform duration-500 ease-out group-hover:translate-x-2 group-hover:text-primary-foreground"
             aria-hidden="true"
           />
         </a>
