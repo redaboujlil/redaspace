@@ -3,6 +3,7 @@ import { CurrentYear } from '@/components/current-year'
 import { Education } from '@/components/education'
 import { Experience } from '@/components/experience'
 import { Hero } from '@/components/hero'
+import { IntroLoader } from '@/components/intro-loader'
 import { ScrollMarquee } from '@/components/scroll-marquee'
 import { ScrollReveal } from '@/components/scroll-reveal'
 import { SiteHeader } from '@/components/site-header'
@@ -11,6 +12,7 @@ import { SkillsImpact } from '@/components/skills-impact'
 export default function Page() {
   return (
     <>
+      <IntroLoader />
       <SiteHeader />
       <main>
         <Hero />

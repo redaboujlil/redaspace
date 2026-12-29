@@ -25,7 +25,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${anton.variable} ${dmSans.variable} bg-background`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro')}}catch(e){}})()",
+          }} />
       </head>
       <body className="antialiased">
         {children}

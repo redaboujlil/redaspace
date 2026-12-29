@@ -223,9 +223,86 @@
   will-change: translate;
 }
 
+/* Intro curtain: only shown when the head script flags a first visit. */
+.intro-loader {
+  display: none;
+}
+
+.intro .intro-loader,
+.intro-loader[data-phase='exit'] {
+  display: flex;
+}
+
+.intro body {
+  overflow: hidden;
+}
+
+/* Hold the hero entrance until the curtain lifts. */
+.intro .rise,
+.intro .line-mask > span,
+.intro .circle-in,
+.intro .portrait-in,
+.intro .grow-x {
+  animation-play-state: paused;
+}
+
+@keyframes intro-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.intro-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: intro-draw 1.2s var(--ease-fluid) 0.1s forwards;
+}
+
+.intro-draw-late {
+  animation-delay: 0.35s;
+  animation-duration: 1.3s;
+}
+
+.intro-dot {
+  opacity: 0;
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: circle-in 0.6s var(--ease-fluid) 1s forwards;
+}
+
+.intro-mono {
+  opacity: 0;
+  animation: rise 0.9s var(--ease-fluid) 0.5s forwards;
+}
+
+.intro-loader[data-phase='exit'] {
+  animation: intro-lift 1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.intro-loader[data-phase='exit'] .intro-content {
+  animation: intro-content-out 0.6s var(--ease-fluid) forwards;
+}
+
+@keyframes intro-lift {
+  to {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-4%);
+  }
+}
+
+@keyframes intro-content-out {
+  to {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .intro-loader {
+    display: none !important;
   }
   .rise,
   .circle-in,
