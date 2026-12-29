@@ -55,7 +55,7 @@ export const software = ['Once Video Analyser', 'BePro Editor', 'Metrica Sports'
 
 export const education = [
   {
-    period: '2026 | 2027',
+    period: '2026 | Currently',
     title: 'Master in Football Analysis',
     school: 'UCAM University & Sports Data Campus',
     detail: 'Tactical analysis · Video analysis · Data analysis',
