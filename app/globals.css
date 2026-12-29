@@ -252,27 +252,138 @@
   }
 }
 
+/* Mowed-grass stripes derived from the brand green. */
+.intro-grass {
+  background-color: var(--primary);
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 5vw,
+    color-mix(in oklab, var(--primary) 86%, black) 5vw 10vw
+  );
+}
+
 .intro-draw {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: intro-draw 1.2s var(--ease-fluid) 0.1s forwards;
+  animation: intro-draw 0.9s var(--ease-fluid) 0.05s forwards;
 }
 
 .intro-draw-late {
-  animation-delay: 0.35s;
-  animation-duration: 1.3s;
+  animation-delay: 0.3s;
 }
 
-.intro-dot {
+.intro-draw-later {
+  animation-delay: 0.55s;
+}
+
+.intro-player {
   opacity: 0;
-  transform-origin: center;
   transform-box: fill-box;
-  animation: circle-in 0.6s var(--ease-fluid) 1s forwards;
+  transform-origin: center;
+  animation: intro-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
-.intro-mono {
+@keyframes intro-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Telestration line traced behind the ball, like match-analysis video. */
+.intro-pass {
+  stroke-dashoffset: 1;
+  stroke-linejoin: round;
+  opacity: 0.7;
+  animation: intro-draw 0.95s cubic-bezier(0.45, 0, 0.2, 1) 1.25s forwards;
+}
+
+.intro-ball {
   opacity: 0;
-  animation: rise 0.9s var(--ease-fluid) 0.5s forwards;
+  transform: translate(525px, 340px);
+  animation: intro-ball 0.95s cubic-bezier(0.45, 0, 0.2, 1) 1.25s forwards;
+}
+
+@keyframes intro-ball {
+  0% {
+    opacity: 1;
+    transform: translate(525px, 340px);
+  }
+  34% {
+    transform: translate(700px, 210px);
+  }
+  67% {
+    transform: translate(845px, 400px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(1036px, 348px);
+  }
+}
+
+.intro-ball-panels {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-spin 0.3s linear 1.25s 4;
+}
+
+@keyframes intro-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.intro-net {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: intro-net 0.5s ease-out 2.2s;
+}
+
+@keyframes intro-net {
+  30% {
+    transform: scaleX(1.6);
+  }
+  60% {
+    transform: scaleX(0.85);
+  }
+}
+
+.intro-goal {
+  opacity: 0;
+  transform: scale(0.6);
+  animation: intro-goal 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 2.2s forwards;
+}
+
+@keyframes intro-goal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.intro-pitch {
+  animation: intro-pitch-dim 0.4s ease 2.2s forwards;
+}
+
+@keyframes intro-pitch-dim {
+  to {
+    opacity: 0.35;
+  }
+}
+
+.intro-score > span {
+  display: block;
+  animation: intro-score 0.4s var(--ease-fluid) 2.25s forwards;
+}
+
+@keyframes intro-score {
+  to {
+    transform: translateY(-100%);
+  }
 }
 
 .intro-loader[data-phase='exit'] {
