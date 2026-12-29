@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { Download } from 'lucide-react'
 
 export function Hero() {
   return (
@@ -25,7 +26,19 @@ export function Hero() {
           I turn match footage and data into clear tactical insight helping coaches prepare, players develop, and
           youth talent reach the next level in Moroccan football and basketball.
         </p>
-        <span className="grow-x mt-6 h-0.5 w-16 bg-primary" style={{ animationDelay: '750ms' }} aria-hidden="true" />
+        <a
+          href="/my-cv.pdf"
+          download="Reda-Boujlil-CV.pdf"
+          className="rise group inline-flex w-fit items-center gap-3 border border-primary bg-primary px-6 py-3.5 text-xs font-medium uppercase tracking-[0.25em] text-primary-foreground transition-colors duration-300 hover:bg-transparent hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          style={{ animationDelay: '680ms' }}
+        >
+          Download CV
+          <Download
+            className="size-4 transition-transform duration-300 group-hover:translate-y-0.5"
+            aria-hidden="true"
+          />
+        </a>
+        <span className="grow-x mt-2 h-0.5 w-16 bg-primary" style={{ animationDelay: '750ms' }} aria-hidden="true" />
       </div>
 
       <div className="group relative mx-auto aspect-[4/5] w-full max-w-md">
