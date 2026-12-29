@@ -7,15 +7,16 @@ export function Hero() {
       <div className="flex flex-col gap-6 pb-12 md:pb-20" data-parallax="0.12">
         <h1 className="font-display text-[22vw] uppercase leading-none tracking-tight text-foreground md:text-[9.5rem] lg:text-[12.5rem]">
           <span className="line-mask">
-            <span>Reda</span>
-          </span>
-          <span className="line-mask">
-            <span style={{ animationDelay: '120ms' }}>Boujlil</span>
+            <span
+              style={{ fontSize: '70px', letterSpacing: '0.009em', fontWeight: 200, whiteSpace: 'pre-line' }}
+            >
+              {'Reda\nBOUJLIL'}
+            </span>
           </span>
         </h1>
         <p
-          className="rise text-xs font-medium uppercase tracking-[0.3em] text-primary md:text-sm"
-          style={{ animationDelay: '450ms' }}
+          className="rise wrap-anywhere text-xs font-medium uppercase tracking-[0.3em] text-primary md:text-sm"
+          style={{ animationDelay: '450ms', fontSize: '34px', fontWeight: 900 }}
         >
           Video & Performance Analyst
         </p>
