@@ -24,7 +24,7 @@ export default function Page() {
       </main>
       <ScrollReveal />
       <ScrollToTop />
-      <footer className="mx-auto flex max-w-6xl justify-between px-6 py-6 text-xs uppercase tracking-widest text-muted-foreground md:px-10">
+      <footer className="mx-auto flex max-w-6xl justify-between px-6 py-6 pr-20 text-xs uppercase tracking-widest text-muted-foreground md:pr-24 md:pl-10">
         <span>
           © <CurrentYear /> Reda Boujlil
         </span>
