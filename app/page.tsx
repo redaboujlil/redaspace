@@ -5,6 +5,7 @@ import { Experience } from '@/components/experience'
 import { Hero } from '@/components/hero'
 import { ScrollMarquee } from '@/components/scroll-marquee'
 import { ScrollReveal } from '@/components/scroll-reveal'
+import { ScrollToTop } from '@/components/scroll-to-top'
 import { SiteHeader } from '@/components/site-header'
 import { SkillsImpact } from '@/components/skills-impact'
 
@@ -22,7 +23,8 @@ export default function Page() {
         <Contact />
       </main>
       <ScrollReveal />
-      <footer className="mx-auto flex max-w-6xl justify-between px-6 py-6 text-xs uppercase tracking-widest text-muted-foreground md:px-10">
+      <ScrollToTop />
+      <footer className="mx-auto flex max-w-6xl justify-between px-6 py-6 pr-20 text-xs uppercase tracking-widest text-muted-foreground md:pr-24 md:pl-10">
         <span>
           © <CurrentYear /> Reda Boujlil
         </span>
